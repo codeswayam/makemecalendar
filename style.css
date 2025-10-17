@@ -1,193 +1,123 @@
-/* General Body Styles */
-body {
-    font-family: 'Poppins', sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    background-color: #f4f7f6; /* Light theme background */
-    color: #333; /* Light theme text color */
-    transition: background-color 0.3s ease, color 0.3s ease;
+/* --- Dark Mode CSS Variables --- */
+:root {
+    /* Light mode default colors */
+    --background-color: #ffffff;
+    --text-color: #333333;
+    --link-color: #007bff;
+    --header-background: #f8f9fa;
+    --footer-background: #f8f9fa;
+    --border-color: #dee2e6;
+    --button-background: #007bff;
+    --button-text: #ffffff;
+    --hover-background: #0056b3;
+    --ul-list-marker: #6c757d;
 }
 
-/* Dark Mode Styles */
+/* Dark mode colors, applied when body has 'dark-mode' class */
 body.dark-mode {
-    background-color: #2c3e50; /* Dark theme background */
-    color: #ecf0f1; /* Dark theme text color */
+    --background-color: #282c34; /* Dark background */
+    --text-color: #e0e0e0;     /* Light text */
+    --link-color: #90caf9;     /* Light blue for links */
+    --header-background: #1e2125; /* Darker header */
+    --footer-background: #1e2125; /* Darker footer */
+    --border-color: #495057;   /* Muted border */
+    --button-background: #6a8dff; /* Lighter button for contrast */
+    --button-text: #ffffff;
+    --hover-background: #4b6fd7;
+    --ul-list-marker: #a0a0a0;
 }
 
-/* Calendar Container */
-.calendar-container {
-    background-color: #fff; /* Light theme calendar background */
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    padding: 25px;
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
-    box-sizing: border-box; /* Include padding in width */
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+/* Optional: Initial dark mode based on system preference */
+/* This ensures the initial load respects system preference if no user preference is saved */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-color: #282c34;
+        --text-color: #e0e0e0;
+        --link-color: #90caf9;
+        --header-background: #1e2125;
+        --footer-background: #1e2125;
+        --border-color: #495057;
+        --button-background: #6a8dff;
+        --button-text: #ffffff;
+        --hover-background: #4b6fd7;
+        --ul-list-marker: #a0a0a0;
+    }
 }
 
-body.dark-mode .calendar-container {
-    background-color: #34495e; /* Dark theme calendar background */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+/* --- General Styles --- */
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for theme change */
+
+    /* Apply CSS variables */
+    background-color: var(--background-color);
+    color: var(--text-color);
 }
 
-/* Calendar Header */
-.calendar-header {
+header, footer {
+    padding: 1rem 2rem;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--header-background);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
 }
 
-.calendar-header h2 {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 600;
-}
-
-.nav-button {
-    background-color: #007bff; /* Primary button color */
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    width: 35px;
-    height: 35px;
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
+footer {
+    border-top: 1px solid var(--border-color);
+    border-bottom: none;
+    background-color: var(--footer-background);
+    margin-top: 2rem;
     justify-content: center;
-    align-items: center;
-    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.nav-button:hover {
-    background-color: #0056b3;
-    transform: scale(1.05);
+main {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
 }
 
-body.dark-mode .nav-button {
-    background-color: #8e44ad; /* Dark mode button color */
+h1, h2 {
+    color: var(--text-color);
 }
 
-body.dark-mode .nav-button:hover {
-    background-color: #9b59b6;
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
 
-/* Calendar Grid */
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
+a:hover {
+    text-decoration: underline;
 }
 
-.calendar-weekdays div {
-    font-weight: 600;
-    color: #7f8c8d;
-    font-size: 0.9rem;
-}
-
-body.dark-mode .calendar-weekdays div {
-    color: #bdc3c7;
-}
-
-.calendar-dates div {
-    padding: 10px 5px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.calendar-dates div:hover:not(.empty):not(.current-day) {
-    background-color: #e0e0e0;
-}
-
-body.dark-mode .calendar-dates div:hover:not(.empty):not(.current-day) {
-    background-color: #5d6d7e;
-}
-
-/* Specific Date Styles */
-.calendar-dates .empty {
-    background-color: transparent;
-    cursor: default;
-    color: #ccc;
-    opacity: 0.6;
-}
-
-body.dark-mode .calendar-dates .empty {
-    color: #777;
-}
-
-.calendar-dates .current-day {
-    background-color: #28a745; /* Highlight current day */
-    color: #fff;
-    font-weight: 600;
-    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
-}
-
-body.dark-mode .calendar-dates .current-day {
-    background-color: #27ae60; /* Darker green for dark mode */
-    box-shadow: 0 2px 8px rgba(39, 174, 96, 0.4);
-}
-
-/* Dark Mode Toggle Button */
-.dark-mode-toggle {
-    margin-top: 25px;
-    padding: 10px 18px;
-    background-color: #6c757d; /* Neutral button color */
-    color: #fff;
+button#theme-toggle {
+    padding: 0.5em 1em;
     border: none;
-    border-radius: 25px;
+    border-radius: 5px;
     cursor: pointer;
-    font-size: 0.9rem;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    font-size: 1em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    background-color: var(--button-background);
+    color: var(--button-text);
 }
 
-.dark-mode-toggle:hover {
-    background-color: #5a6268;
-    transform: translateY(-2px);
+button#theme-toggle:hover {
+    background-color: var(--hover-background);
 }
 
-body.dark-mode .dark-mode-toggle {
-    background-color: #7f8c8d; /* Dark mode neutral button */
+ul {
+    list-style-type: disc;
+    padding-left: 20px;
 }
 
-body.dark-mode .dark-mode-toggle:hover {
-    background-color: #95a5a6;
-}
-
-/* Responsive Design */
-@media (max-width: 500px) {
-    .calendar-container {
-        padding: 15px;
-        margin: 10px;
-    }
-
-    .calendar-header h2 {
-        font-size: 1.3rem;
-    }
-
-    .nav-button {
-        width: 30px;
-        height: 30px;
-        font-size: 1rem;
-    }
-
-    .calendar-weekdays div,
-    .calendar-dates div {
-        font-size: 0.85rem;
-        padding: 8px 3px;
-    }
-
-    .dark-mode-toggle {
-        font-size: 0.8rem;
-        padding: 8px 15px;
-    }
+ul li {
+    color: var(--text-color);
+    margin-bottom: 0.5em;
 }

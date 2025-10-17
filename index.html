@@ -3,30 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Calendar</title>
+    <title>My GitHub Pages App</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="calendar-container">
-        <header class="calendar-header">
-            <button id="prevMonth" class="nav-button">&lt;</button>
-            <h2 id="currentMonthYear"></h2>
-            <button id="nextMonth" class="nav-button">&gt;</button>
-        </header>
-        <div class="calendar-grid calendar-weekdays">
-            <div>Sun</div>
-            <div>Mon</div>
-            <div>Tue</div>
-            <div>Wed</div>
-            <div>Thu</div>
-            <div>Fri</div>
-            <div>Sat</div>
-        </div>
-        <div id="calendarDates" class="calendar-grid calendar-dates"></div>
-        <button id="darkModeToggle" class="dark-mode-toggle">Toggle Dark Mode</button>
-    </div>
-
-    <script src="script.js" defer></script>
+    <header>
+        <h1>Welcome to My App</h1>
+        <button id="theme-toggle" aria-label="Toggle dark mode">🌙 Toggle Dark Mode</button>
+    </header>
+    <main>
+        <section>
+            <h2>About This App</h2>
+            <p>This is a simple static web application hosted on GitHub Pages.</p>
+            <p>It demonstrates basic HTML, CSS, and JavaScript functionality.</p>
+        </section>
+        <section>
+            <h2>Features</h2>
+            <ul>
+                <li>Responsive design (basic)</li>
+                <li>Interactive elements (will be added via JS)</li>
+                <li>Now with a comprehensive Dark Mode!</li>
+            </ul>
+        </section>
+        <p>For more information, please visit our <a href="https://github.com/your-username/your-repo" target="_blank">GitHub repository</a>.</p>
+    </main>
+    <footer>
+        <p>&copy; 2023 My GitHub Pages App. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
 </body>
 </html>

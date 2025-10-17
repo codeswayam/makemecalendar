@@ -1,2 +1,0 @@
-# makemecalendar
-Generated repo
